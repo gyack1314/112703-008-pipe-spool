@@ -1,0 +1,92 @@
+{
+  "spool_bytes": 131072,
+  "diagnostic_tail_bytes": 2048,
+  "chunk_limit": 8192,
+  "sources": {
+    "a": [
+      {
+        "length": 114688,
+        "byte": "A",
+        "chunks": [
+          512,
+          32768,
+          32768,
+          48640
+        ],
+        "barrier_after": 0,
+        "diagnostic_bytes": 66000
+      }
+    ],
+    "b": [
+      {
+        "length": 18222,
+        "byte": "B",
+        "chunks": [
+          512,
+          17710
+        ]
+      }
+    ],
+    "c": [
+      {
+        "length": 4096,
+        "byte": "C",
+        "chunks": [
+          400
+        ]
+      }
+    ]
+  },
+  "actions": [
+    [
+      0,
+      "start",
+      "a",
+      "b",
+      "c"
+    ],
+    [
+      1,
+      "hold",
+      "a"
+    ],
+    [
+      2,
+      "claim",
+      "b",
+      "reader"
+    ],
+    [
+      3,
+      "disconnect",
+      "reader"
+    ],
+    [
+      4,
+      "inspect",
+      "c"
+    ],
+    [
+      5,
+      "claim_again",
+      "b",
+      "reader"
+    ],
+    [
+      6,
+      "accept",
+      "b",
+      "reader"
+    ],
+    [
+      7,
+      "resume",
+      "a"
+    ],
+    [
+      8,
+      "inspect",
+      "all"
+    ]
+  ]
+}
